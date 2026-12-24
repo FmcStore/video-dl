@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Detik Grab - ambil video dari link share</title>
+<meta name="description" content="Tempel link share, putar video di halaman ini, atau unduh file MP4-nya langsung." />
+<link rel="stylesheet" href="/style.css?v=7" />
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%230a0a0c'/%3E%3Cpath d='M8 6h16v11l-7 7H8z' fill='%23ff5c38'/%3E%3C/svg%3E" />
+</head>
+<body>
+<div class="grain" aria-hidden="true"></div>
+
+<header class="bar">
+  <div class="wordmark">
+    <span class="mark" aria-hidden="true"></span>
+    <span class="name">DETIK<span class="slash">/</span>GRAB</span>
+  </div>
+  <p class="tagline">Link masuk, video keluar.</p>
+</header>
+
+<main>
+  <section class="intake" aria-labelledby="intake-title">
+    <p class="label">Tempel link</p>
+    <h1 id="intake-title">Putar atau unduh video dari satu link share.</h1>
+    <form id="grab-form" class="grab" autocomplete="off">
+      <label class="sr-only" for="url">Link video atau folder</label>
+      <input id="url" name="url" type="text" inputmode="url" spellcheck="false"
+             placeholder="https://serverhoss.com/f/xxxxxxxxxxxx" required />
+      <button type="submit" id="grab-btn">Ambil video</button>
+    </form>
+    <p class="hint">Host apa saja yang formatnya sama (detik.watch, serverhoss, dan mirror sejenis). Bisa link file <code>/d/</code> atau link folder <code>/f/</code>.</p>
+  </section>
+
+  <section id="status" class="status" hidden>
+    <span class="spinner" aria-hidden="true"></span>
+    <span id="status-text">Membaca halaman…</span>
+  </section>
+
+  <section id="error" class="panel error" hidden>
+    <p class="label">Gagal</p>
+    <p id="error-text"></p>
+  </section>
+
+  <section id="view" hidden></section>
+</main>
+
+<footer class="foot">
+  <p>Alat pribadi. Video tetap milik pemiliknya masing-masing.</p>
+</footer>
+
+<template id="tpl-file">
+  <article class="file" data-id="">
+    <div class="file-stage">
+      <video id="player" controls playsinline preload="metadata"></video>
+      <button class="stage-open" type="button" hidden>Putar video</button>
+    </div>
+    <div class="file-meta">
+      <p class="label mono" id="file-id"></p>
+      <h2 id="file-title"></h2>
+      <dl class="facts">
+        <div><dt>Ukuran</dt><dd id="file-size">-</dd></div>
+        <div><dt>Resolusi</dt><dd id="file-res">-</dd></div>
+        <div><dt>Sumber</dt><dd class="mono" id="file-host">-</dd></div>
+      </dl>
+      <div class="actions">
+        <a class="btn btn-primary" id="file-dl" href="#" download>Unduh MP4</a>
+        <button class="btn" id="file-copy" type="button">Salin link langsung</button>
+      </div>
+      <p class="note" id="file-note"></p>
+    </div>
+  </article>
+</template>
+
+<template id="tpl-folder">
+  <article class="folder">
+    <header class="folder-head">
+      <div>
+        <p class="label mono" id="folder-id"></p>
+        <h2 id="folder-title"></h2>
+      </div>
+      <div class="folder-actions">
+        <button class="btn btn-primary" id="folder-zip" type="button">Unduh semua (ZIP)</button>
+      </div>
+    </header>
+    <p class="folder-count" id="folder-count"></p>
+    <ul class="grid" id="folder-grid"></ul>
+    <nav class="pager" id="folder-pager" hidden></nav>
+  </article>
+</template>
+
+<script src="/app.js?v=8"></script>
+</body>
+</html>
